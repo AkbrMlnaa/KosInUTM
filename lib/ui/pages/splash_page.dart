@@ -38,7 +38,7 @@ class _SplashPageState extends State<SplashPage> {
               ),
             ),
             Text(
-              "INFO KOST UTM",
+              "UTM HOUSE",
               style: whiteTextStyle.copyWith(
                 fontSize: 32,
                 fontWeight: medium,
