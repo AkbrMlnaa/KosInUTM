@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 double defaultMargin = 24.0;
+
 double defautlRadius = 17.0;
 double textFieldRadius = 10.0;
+
+
 
 // Color
 Color kMainBlueColor = Color(0xFF1F41BB);
@@ -16,6 +19,7 @@ Color kGreenColor = Color(0xff0EC3AE);
 Color kRedColor = Color(0xffEB70A5);
 Color kBackgroundColor = Color(0xffFAFAFA);
 Color kInactiveColor = Color(0xffDBD7EC);
+Color kTransparentColor = Colors.transparent;
 
 // Text Style
 TextStyle mainTextStyle = GoogleFonts.poppins(color: kMainBlueColor);
