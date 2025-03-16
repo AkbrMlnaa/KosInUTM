@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import "../shared/theme.dart";
+import '../../shared/theme.dart';
 
-
-class CustomTextfield extends StatelessWidget {
-  const CustomTextfield({
+class CustomInput extends StatelessWidget {
+  const CustomInput({
+    super.key,
     required this.controller,
     required this.textInputType,
     required this.hint,
@@ -11,7 +11,7 @@ class CustomTextfield extends StatelessWidget {
     this.obscure = false,
     this.iconSuffix = false,
     this.onPressed,
-    super.key});
+  });
 
   final TextEditingController controller;
   final TextInputType textInputType;
@@ -20,7 +20,6 @@ class CustomTextfield extends StatelessWidget {
   final bool obscure;
   final bool iconSuffix;
   final VoidCallback? onPressed;
-
 
   @override
   Widget build(BuildContext context) {
@@ -34,24 +33,21 @@ class CustomTextfield extends StatelessWidget {
         fillColor: kWhiteColor,
         hintText: hint,
         hintStyle: greyTextStyle,
-        suffixIcon: iconSuffix ? IconButton(
-              onPressed: onPressed, 
-              icon: Icon(obscure ? Icons.visibility : Icons.visibility_off),
-            )
-          : null,
+        suffixIcon:
+            iconSuffix
+                ? IconButton(
+                  onPressed: onPressed,
+                  icon: Icon(obscure ? Icons.visibility : Icons.visibility_off),
+                )
+                : null,
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            color: kWhiteColor
-          ),
-          borderRadius: BorderRadius.circular(textFieldRadius)
+          borderSide: BorderSide(color: kWhiteColor),
+          borderRadius: BorderRadius.circular(defaultRadius),
         ),
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(
-            width: 1,
-            color: kMainBlueColor
-          ),
-          borderRadius: BorderRadius.circular(textFieldRadius)
-        )
+          borderSide: BorderSide(width: 1, color: kPrimaryColor),
+          borderRadius: BorderRadius.circular(defaultRadius),
+        ),
       ),
     );
   }

@@ -63,7 +63,9 @@ class GetStartedPage extends StatelessWidget {
                   height: 55,
                   width: 160,
                   child: TextButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      Navigator.pushNamed(context, "/register");
+                    },
                     style: TextButton.styleFrom(
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(defaultRadius),

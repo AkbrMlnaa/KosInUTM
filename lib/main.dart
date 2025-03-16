@@ -17,12 +17,12 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'UTM HOUSE',
-      home: RegisterPage(),
       debugShowCheckedModeBanner: false,
       routes: {
         "/": (context) => SplashPage(),
         "/get-started": (context) => GetStartedPage(),
         "/login": (context) => LoginPage(),
+        "/register": (context) => RegisterPage(),
       },
     );
   }

@@ -130,13 +130,19 @@ class LoginPage extends StatelessWidget {
     );
   }
 
-  Widget description2() {
+  Widget description2(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(top: 10, bottom: 40),
       alignment: Alignment.center,
-      child: Text(
-        "Create new Account",
-        style: blackTextStyle.copyWith(fontSize: 14, fontWeight: semiBold),
+      child: TextButton(
+        onPressed: () {
+          Navigator.pushNamed(context, "/register");
+        },
+        style: TextButton.styleFrom(overlayColor: kTransparentColor),
+        child: Text(
+          "Create new Account",
+          style: blackTextStyle.copyWith(fontSize: 14, fontWeight: semiBold),
+        ),
       ),
     );
   }
@@ -164,7 +170,7 @@ class LoginPage extends StatelessWidget {
             description(),
             inputSection(),
             submitButton(),
-            description2(),
+            description2(context),
             title2(),
           ],
         ),

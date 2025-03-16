@@ -3,14 +3,17 @@ import 'package:rbac_flutter/shared/theme.dart';
 
 class CustomButton extends StatelessWidget {
   const CustomButton({
+    super.key,
     required this.backgroudColor,
     required this.foregroundColor,
     required this.textButton,
-    super.key});
+    required this.url,
+  });
 
   final Color backgroudColor;
   final Color foregroundColor;
   final String textButton;
+  final String url;
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +24,14 @@ class CustomButton extends StatelessWidget {
           backgroundColor: backgroudColor,
           foregroundColor: foregroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(textFieldRadius),
-          )
+            borderRadius: BorderRadius.circular(defaultRadius),
+          ),
         ),
-        onPressed: () {},
-         child: Text(textButton)),
+        onPressed: () {
+          Navigator.pushNamed(context, url);
+        },
+        child: Text(textButton),
+      ),
     );
   }
 }
@@ -35,7 +41,8 @@ class GoogleButton extends StatelessWidget {
     required this.backgroudColor,
     required this.foregroundColor,
     required this.textButton,
-    super.key});
+    super.key,
+  });
 
   final Color backgroudColor;
   final Color foregroundColor;
@@ -50,21 +57,19 @@ class GoogleButton extends StatelessWidget {
           backgroundColor: backgroudColor,
           foregroundColor: foregroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(textFieldRadius),
-          )
+            borderRadius: BorderRadius.circular(defaultRadius),
+          ),
         ),
         onPressed: () {},
-         child: Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset("assets/Google.png",height: 25),
+            Image.asset("assets/Google.png", height: 25),
             SizedBox(width: 10),
-            Text(textButton,
-              style: blackTextStyle,)
+            Text(textButton, style: blackTextStyle),
           ],
-         )
-    ));
-
-
+        ),
+      ),
+    );
   }
 }
