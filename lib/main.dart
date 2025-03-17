@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:rbac_flutter/ui/pages/get_started_page.dart';
+import 'package:rbac_flutter/ui/pages/login_page.dart';
 
 import 'package:rbac_flutter/ui/pages/register_page.dart';
-import 'package:rbac_flutter/ui/pages/login_page.dart';
 import 'package:rbac_flutter/ui/pages/splash_page.dart';
 
 void main() {
