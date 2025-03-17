@@ -9,7 +9,7 @@ class LoginPage extends StatelessWidget {
       margin: EdgeInsets.only(top: 30),
       child: Text(
         textAlign: TextAlign.center,
-        "Login Here",
+        "Masuk",
         style: purpleTextStyle.copyWith(fontWeight: bold, fontSize: 30),
       ),
     );
@@ -20,7 +20,7 @@ class LoginPage extends StatelessWidget {
       margin: EdgeInsets.only(top: 30),
       child: Text(
         textAlign: TextAlign.center,
-        "Welcome back you’ve\nbeen missed!",
+        "Login dulu Kuy !",
         style: blackTextStyle.copyWith(fontWeight: semiBold, fontSize: 20),
       ),
     );
@@ -36,7 +36,7 @@ class LoginPage extends StatelessWidget {
             TextFormField(
               cursorColor: kBlackColor,
               decoration: InputDecoration(
-                hintText: "Enter your email address",
+                hintText: "Email",
                 filled: true,
                 fillColor: Color(0xFFF1F4FF),
                 border: InputBorder.none,
@@ -65,7 +65,7 @@ class LoginPage extends StatelessWidget {
               obscureText: true,
               cursorColor: kBlackColor,
               decoration: InputDecoration(
-                hintText: "Enter your passwors",
+                hintText: "Password",
                 filled: true,
                 fillColor: Color(0xFFF1F4FF),
                 border: InputBorder.none,
@@ -92,7 +92,7 @@ class LoginPage extends StatelessWidget {
             onPressed: () {},
             style: TextButton.styleFrom(overlayColor: kTransparentColor),
             child: Text(
-              "Forgot Password?",
+              "Lupa Password?",
               style: purpleTextStyle.copyWith(
                 fontWeight: semiBold,
                 fontSize: 14,
@@ -123,7 +123,7 @@ class LoginPage extends StatelessWidget {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
         ),
         child: Text(
-          "Sign In",
+          "Masuk",
           style: whiteTextStyle.copyWith(fontSize: 18, fontWeight: medium),
         ),
       ),
@@ -140,7 +140,7 @@ class LoginPage extends StatelessWidget {
         },
         style: TextButton.styleFrom(overlayColor: kTransparentColor),
         child: Text(
-          "Create new Account",
+          "Buat Akun Baru",
           style: blackTextStyle.copyWith(fontSize: 14, fontWeight: semiBold),
         ),
       ),
@@ -152,7 +152,7 @@ class LoginPage extends StatelessWidget {
       margin: EdgeInsets.only(bottom: 10),
       alignment: Alignment.center,
       child: Text(
-        "Or Continue with",
+        "Atau Lanjut dengan",
         style: purpleTextStyle.copyWith(fontSize: 12, fontWeight: semiBold),
       ),
     );
