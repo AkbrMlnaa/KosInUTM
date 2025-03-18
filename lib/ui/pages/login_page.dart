@@ -9,7 +9,6 @@ import 'package:rbac_flutter/ui/widgets/custom_input.dart';
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
-
   Widget title() {
     return Container(
       margin: EdgeInsets.only(top: 30),
@@ -163,7 +162,7 @@ class LoginPage extends StatefulWidget {
       ),
     );
   }
-=======
+
   @override
   State<LoginPage> createState() => _LoginPageState();
 }
@@ -173,7 +172,6 @@ class _LoginPageState extends State<LoginPage> {
   final TextEditingController passwordController = TextEditingController();
   bool obscurePass = true;
   bool obscureConPass = true;
-
 
   @override
   Widget build(BuildContext context) {
