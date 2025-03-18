@@ -17,20 +17,25 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IntrinsicWidth(
-      child: ElevatedButton(
-        style: ElevatedButton.styleFrom(
-          padding: EdgeInsets.symmetric(vertical: 20),
+    return Container(
+      width: double.infinity,
+      height: 50,
+      // margin: EdgeInsets.symmetric(vertical: 15),
+      child: TextButton(
+        onPressed: () {
+          Navigator.pushNamed(context, url);
+        },
+        style: TextButton.styleFrom(
           backgroundColor: backgroudColor,
           foregroundColor: foregroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(defaultRadius),
           ),
         ),
-        onPressed: () {
-          Navigator.pushNamed(context, url);
-        },
-        child: Text(textButton),
+        child: Text(
+          textButton,
+          style: whiteTextStyle.copyWith(fontSize: 18, fontWeight: medium),
+        ),
       ),
     );
   }

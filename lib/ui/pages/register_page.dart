@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:rbac_flutter/shared/theme.dart';
+import 'package:rbac_flutter/ui/widgets/custom_auth_description.dart';
+import 'package:rbac_flutter/ui/widgets/custom_auth_navigation.dart';
+import 'package:rbac_flutter/ui/widgets/custom_auth_title.dart';
 import 'package:rbac_flutter/ui/widgets/custom_button.dart';
 import 'package:rbac_flutter/ui/widgets/custom_input.dart';
 
@@ -28,23 +31,14 @@ class _RegisterPageState extends State<RegisterPage> {
     return Scaffold(
       backgroundColor: kBackgroundColor,
       body: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 35, horizontal: 25),
+        padding: EdgeInsets.symmetric(horizontal: defaultMargin),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              "Buat Akun",
-              style: purpleTextStyle.copyWith(
-                fontSize: 30,
-                fontWeight: extraBold,
-              ),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 30),
-            Text(
-              "Buat akun sekarang untuk mencari tahu kos sekitar kampus UTM !",
-              textAlign: TextAlign.center,
-              style: blackTextStyle.copyWith(fontWeight: medium),
+            CustomAuthTitle(title: "Create Account"),
+            CustomAuthDescription(
+              description:
+                  "Create an account so you can\nexplore all the existing jobs",
             ),
             SizedBox(height: 40),
             CustomInput(
@@ -53,7 +47,6 @@ class _RegisterPageState extends State<RegisterPage> {
               hint: "Email",
               textInputAction: TextInputAction.next,
             ),
-            SizedBox(height: 15),
             CustomInput(
               controller: passwordController,
               textInputType: TextInputType.visiblePassword,
@@ -67,7 +60,6 @@ class _RegisterPageState extends State<RegisterPage> {
               },
               textInputAction: TextInputAction.next,
             ),
-            SizedBox(height: 15),
             CustomInput(
               controller: confirmPasswordController,
               textInputType: TextInputType.visiblePassword,
@@ -81,31 +73,32 @@ class _RegisterPageState extends State<RegisterPage> {
               },
               textInputAction: TextInputAction.done,
             ),
-            SizedBox(height: 35),
             CustomButton(
               backgroudColor: kPrimaryColor,
               foregroundColor: kWhiteColor,
-              textButton: "Daftar",
+              textButton: "Sign Up",
               url: "/register",
             ),
-            SizedBox(height: 15),
-            CustomButton(
-              backgroudColor: kWhiteColor,
-              foregroundColor: kPrimaryColor,
-              textButton: "Sudah Punya Akun",
+            CustomAuthNavigation(
               url: "/login",
+              title: "Already have an account",
             ),
-            SizedBox(height: 25),
-            Text(
-              "Atau ",
-              textAlign: TextAlign.center,
-              style: purpleTextStyle.copyWith(fontWeight: regular),
+            Container(
+              margin: EdgeInsets.only(bottom: 10),
+              alignment: Alignment.center,
+              child: Text(
+                "Or Continue with",
+                style: purpleTextStyle.copyWith(
+                  fontSize: 12,
+                  fontWeight: semiBold,
+                ),
+              ),
             ),
             SizedBox(height: 10),
             GoogleButton(
               backgroudColor: kWhiteColor,
               foregroundColor: kBlackColor,
-              textButton: "Lanjutkan dengan Google",
+              textButton: "Google",
             ),
           ],
         ),
