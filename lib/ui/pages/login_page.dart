@@ -14,10 +14,23 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
+  final _formKey = GlobalKey<FormState>();
+
   final TextEditingController emailController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool obscurePass = true;
   bool obscureConPass = true;
+
+  void _submitForm() {
+    if (_formKey.currentState!.validate()) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text("Form submitted successfully!")));
+
+      // Navigasi ke halaman baru hanya jika validasi sukses
+      Navigator.pushNamed(context, "/main");
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,58 +46,76 @@ class _LoginPageState extends State<LoginPage> {
             ),
             Container(
               margin: EdgeInsets.only(top: 30),
-              child: Column(
-                children: [
-                  CustomInput(
-                    controller: emailController,
-                    textInputType: TextInputType.emailAddress,
-                    hint: "Email",
-                    textInputAction: TextInputAction.next,
-                  ),
-                  CustomInput(
-                    controller: passwordController,
-                    textInputType: TextInputType.visiblePassword,
-                    obscure: obscurePass,
-                    hint: "Password",
-                    iconSuffix: true,
-                    onPressed: () {
-                      setState(() {
-                        obscurePass = !obscurePass;
-                      });
-                    },
-                    textInputAction: TextInputAction.next,
-                  ),
-                  Container(
-                    margin: EdgeInsets.only(bottom: 15),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      children: [
-                        TextButton(
-                          onPressed: () {},
-                          style: TextButton.styleFrom(
-                            overlayColor: kTransparentColor,
-                          ),
-                          child: Text(
-                            "Forgot Password?",
-                            style: purpleTextStyle.copyWith(
-                              fontWeight: semiBold,
-                              fontSize: 14,
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  children: [
+                    CustomInput(
+                      controller: emailController,
+                      textInputType: TextInputType.emailAddress,
+                      hint: "Email",
+                      textInputAction: TextInputAction.next,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Email cannot be empty";
+                        }
+                        if (!RegExp(
+                          r"^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$",
+                        ).hasMatch(value)) {
+                          return "Enter a valid email";
+                        }
+                        return null;
+                      },
+                    ),
+                    CustomInput(
+                      controller: passwordController,
+                      textInputType: TextInputType.visiblePassword,
+                      obscure: obscurePass,
+                      hint: "Password",
+                      iconSuffix: true,
+                      onPressed: () {
+                        setState(() {
+                          obscurePass = !obscurePass;
+                        });
+                      },
+                      textInputAction: TextInputAction.next,
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Password cannot be empty";
+                        }
+                        return null;
+                      },
+                    ),
+                    Container(
+                      margin: EdgeInsets.only(bottom: 15),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () {},
+                            style: TextButton.styleFrom(
+                              overlayColor: kTransparentColor,
+                            ),
+                            child: Text(
+                              "Forgot Password?",
+                              style: purpleTextStyle.copyWith(
+                                fontWeight: semiBold,
+                                fontSize: 14,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
             CustomButton(
               backgroudColor: kPrimaryColor,
               foregroundColor: kWhiteColor,
               textButton: "Sign In",
-              onPressed: () {
-                Navigator.pushNamed(context, "/main");
-              },
+              onPressed: _submitForm,
             ),
             CustomAuthNavigation(url: "/register", title: "Create new Account"),
             Container(
