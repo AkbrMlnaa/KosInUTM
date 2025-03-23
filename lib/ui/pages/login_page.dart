@@ -236,7 +236,9 @@ class _LoginPageState extends State<LoginPage> {
               backgroudColor: kPrimaryColor,
               foregroundColor: kWhiteColor,
               textButton: "Sign In",
-              url: "/main",
+              onPressed: () {
+                Navigator.pushNamed(context, "/main");
+              },
             ),
             CustomAuthNavigation(url: "/register", title: "Create new Account"),
             Container(
