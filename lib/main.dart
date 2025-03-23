@@ -5,6 +5,7 @@ import 'package:rbac_flutter/ui/pages/main_page.dart';
 
 import 'package:rbac_flutter/ui/pages/register_page.dart';
 import 'package:rbac_flutter/ui/pages/splash_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,6 +18,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
       title: 'UTM HOUSE',
       debugShowCheckedModeBanner: false,
       routes: {

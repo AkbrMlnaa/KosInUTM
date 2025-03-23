@@ -11,7 +11,10 @@ class CustomInput extends StatelessWidget {
     this.obscure = false,
     this.iconSuffix = false,
     this.onPressed,
+    this.validator,
   });
+
+  final String? Function(String?)? validator;
 
   final TextEditingController controller;
   final TextInputType textInputType;
@@ -25,11 +28,12 @@ class CustomInput extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(bottom: 20),
-      child: TextField(
+      child: TextFormField(
         controller: controller,
         keyboardType: textInputType,
         textInputAction: textInputAction,
         obscureText: obscure,
+        validator: validator,
         decoration: InputDecoration(
           filled: true,
           fillColor: kWhiteColor,
@@ -44,6 +48,10 @@ class CustomInput extends StatelessWidget {
                     ),
                   )
                   : null,
+          errorBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.red),
+            borderRadius: BorderRadius.circular(defaultRadius),
+          ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(color: kWhiteColor),
             borderRadius: BorderRadius.circular(defaultRadius),
@@ -51,6 +59,13 @@ class CustomInput extends StatelessWidget {
           focusedBorder: OutlineInputBorder(
             borderSide: BorderSide(width: 1, color: kPrimaryColor),
             borderRadius: BorderRadius.circular(defaultRadius),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            // Border ketika error & fokus
+            borderSide: BorderSide(width: 1, color: Colors.red),
+            borderRadius: BorderRadius.circular(
+              defaultRadius,
+            ), // Tambahkan radius
           ),
         ),
       ),
