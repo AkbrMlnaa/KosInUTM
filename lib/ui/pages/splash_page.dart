@@ -1,6 +1,7 @@
 import "dart:async";
 
 import "package:flutter/material.dart";
+import "package:lottie/lottie.dart";
 import "../../shared/theme.dart";
 
 class SplashPage extends StatefulWidget {
@@ -13,7 +14,7 @@ class SplashPage extends StatefulWidget {
 class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
-    Timer(Duration(seconds: 3), () {
+    Timer(Duration(milliseconds: 2400), () {
       Navigator.pushNamed(context, "/get-started");
     });
     super.initState();
@@ -27,16 +28,7 @@ class _SplashPageState extends State<SplashPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 200,
-              height: 200,
-              margin: EdgeInsets.only(bottom: 50),
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: Image.asset("assets/splash_page.png").image,
-                ),
-              ),
-            ),
+            Lottie.asset("assets/lottie/lottie-home.json", width: 400),
             Text(
               "UTM HOUSE",
               style: whiteTextStyle.copyWith(
