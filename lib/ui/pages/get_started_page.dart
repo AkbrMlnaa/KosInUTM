@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:rbac_flutter/ui/widgets/custom_button.dart';
 import '../../shared/theme.dart';
 
 class GetStartedPage extends StatelessWidget {
@@ -36,49 +37,22 @@ class GetStartedPage extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Container(
-                  height: 55,
+                CustomButton(
                   width: 160,
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, "/login");
-                    },
-                    style: TextButton.styleFrom(
-                      backgroundColor: kPrimaryColor,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(defaultRadius),
-                      ),
-                    ),
-                    child: Text(
-                      "Login",
-                      style: whiteTextStyle.copyWith(
-                        fontSize: 18,
-                        fontWeight: medium,
-                      ),
-                    ),
-                  ),
+                  textButton: "Login",
+                  onPressed: () {
+                    Navigator.pushNamed(context, "/login");
+                  },
                 ),
                 SizedBox(width: 20),
-                Container(
-                  height: 55,
+                CustomButton(
                   width: 160,
-                  child: TextButton(
-                    onPressed: () {
-                      Navigator.pushNamed(context, "/register");
-                    },
-                    style: TextButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(defaultRadius),
-                      ),
-                    ),
-                    child: Text(
-                      "Register",
-                      style: blackTextStyle.copyWith(
-                        fontSize: 18,
-                        fontWeight: medium,
-                      ),
-                    ),
-                  ),
+                  textButton: "Register",
+                  backgroudColor: kTransparentColor,
+                  textStyle: kBlackColor,
+                  onPressed: () {
+                    Navigator.pushNamed(context, "/register");
+                  },
                 ),
               ],
             ),

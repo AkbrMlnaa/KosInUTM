@@ -111,12 +111,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
-            CustomButton(
-              backgroudColor: kPrimaryColor,
-              foregroundColor: kWhiteColor,
-              textButton: "Sign In",
-              onPressed: _submitForm,
-            ),
+            CustomButton(textButton: "Sign In", onPressed: _submitForm),
             CustomAuthNavigation(url: "/register", title: "Create new Account"),
             Container(
               margin: EdgeInsets.only(bottom: 10),
@@ -129,11 +124,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
-            GoogleButton(
-              backgroudColor: kWhiteColor,
-              foregroundColor: kBlackColor,
-              textButton: "Continue with Google",
-            ),
+            GoogleButton(textButton: "Continue with Google"),
           ],
         ),
       ),

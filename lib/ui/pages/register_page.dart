@@ -116,12 +116,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       return null;
                     },
                   ),
-                  CustomButton(
-                    backgroudColor: kPrimaryColor,
-                    foregroundColor: kWhiteColor,
-                    textButton: "Sign Up",
-                    onPressed: _submitForm,
-                  ),
+                  CustomButton(textButton: "Sign Up", onPressed: _submitForm),
                   CustomAuthNavigation(
                     url: "/login",
                     title: "Already have an account",
@@ -138,11 +133,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     ),
                   ),
                   SizedBox(height: 10),
-                  GoogleButton(
-                    backgroudColor: kWhiteColor,
-                    foregroundColor: kBlackColor,
-                    textButton: "Google",
-                  ),
+                  GoogleButton(textButton: "Google"),
                 ],
               ),
             ),

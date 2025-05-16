@@ -2,37 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:rbac_flutter/shared/theme.dart';
 
 class CustomButton extends StatelessWidget {
-  const CustomButton({
-    super.key,
-    required this.backgroudColor,
-    required this.foregroundColor,
-    required this.textButton,
-    required this.onPressed,
-  });
-
+  final double width;
   final Color backgroudColor;
-  final Color foregroundColor;
+  final Color? textStyle;
   final String textButton;
   final VoidCallback onPressed;
+
+  const CustomButton({
+    super.key,
+    this.backgroudColor = kPrimaryColor,
+    required this.textButton,
+    required this.onPressed,
+    this.width = double.infinity,
+    this.textStyle = kWhiteColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: double.infinity,
+      width: width,
       height: 50,
-      // margin: EdgeInsets.symmetric(vertical: 15),
       child: TextButton(
         onPressed: onPressed,
         style: TextButton.styleFrom(
           backgroundColor: backgroudColor,
-          foregroundColor: foregroundColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(defaultRadius),
           ),
         ),
         child: Text(
           textButton,
-          style: whiteTextStyle.copyWith(fontSize: 18, fontWeight: medium),
+          style: TextStyle(
+            color: textStyle,
+            fontFamily: "Poppins",
+            fontSize: 18,
+            fontWeight: medium,
+          ),
         ),
       ),
     );
@@ -41,10 +46,10 @@ class CustomButton extends StatelessWidget {
 
 class GoogleButton extends StatelessWidget {
   const GoogleButton({
-    required this.backgroudColor,
-    required this.foregroundColor,
-    required this.textButton,
     super.key,
+    this.backgroudColor = kWhiteColor,
+    this.foregroundColor = kBlackColor,
+    required this.textButton,
   });
 
   final Color backgroudColor;
