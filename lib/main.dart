@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/ui/pages/get_started_page.dart';
 import 'package:rbac_flutter/ui/pages/login_page.dart';
 import 'package:rbac_flutter/ui/pages/main_page.dart';
@@ -17,17 +19,20 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
-      title: 'UTM HOUSE',
-      debugShowCheckedModeBanner: false,
-      routes: {
-        "/": (context) => SplashPage(),
-        "/get-started": (context) => GetStartedPage(),
-        "/login": (context) => LoginPage(),
-        "/register": (context) => RegisterPage(),
-        "/main": (context) => MainPage(),
-      },
+    return MultiBlocProvider(
+      providers: [BlocProvider(create: (context) => PageCubit())],
+      child: MaterialApp(
+        theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),
+        title: 'UTM HOUSE',
+        debugShowCheckedModeBanner: false,
+        routes: {
+          "/": (context) => SplashPage(),
+          "/get-started": (context) => GetStartedPage(),
+          "/login": (context) => LoginPage(),
+          "/register": (context) => RegisterPage(),
+          "/main": (context) => MainPage(),
+        },
+      ),
     );
   }
 }
