@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:rbac_flutter/ui/widgets/custom_button.dart';
 import '../../shared/theme.dart';
 
@@ -13,16 +14,17 @@ class GetStartedPage extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Container(
-              width: 300,
-              height: 300,
-              margin: EdgeInsets.only(bottom: 15),
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: Image.asset("assets/image_get_started.png").image,
-                ),
-              ),
-            ),
+            // Container(
+            //   width: 300,
+            //   height: 300,
+            //   margin: EdgeInsets.only(bottom: 15),
+            //   decoration: BoxDecoration(
+            //     image: DecorationImage(
+            //       image: Image.asset("assets/image_get_started.png").image,
+            //     ),
+            //   ),
+            // ),
+            Lottie.asset("assets/lottie/get-started.json", height: 350),
             Text(
               "UTM HOUSE",
               style: purpleTextStyle.copyWith(fontSize: 32, fontWeight: bold),
