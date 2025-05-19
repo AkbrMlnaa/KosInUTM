@@ -1,7 +1,10 @@
 import "dart:async";
 
+import "package:firebase_auth/firebase_auth.dart";
 import "package:flutter/material.dart";
+import "package:flutter_bloc/flutter_bloc.dart";
 import "package:lottie/lottie.dart";
+import "package:rbac_flutter/cubit/auth_cubit.dart";
 import "../../shared/theme.dart";
 
 class SplashPage extends StatefulWidget {
@@ -15,7 +18,19 @@ class _SplashPageState extends State<SplashPage> {
   @override
   void initState() {
     Timer(Duration(milliseconds: 2400), () {
-      Navigator.pushNamed(context, "/get-started");
+      User? user = FirebaseAuth.instance.currentUser;
+
+      if (user == null) {
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          "/get-started",
+          (route) => false,
+        );
+      } else {
+        context.read<AuthCubit>().getCurrentUser(user.uid);
+
+        Navigator.pushNamedAndRemoveUntil(context, "/main", (route) => false);
+      }
     });
     super.initState();
   }
