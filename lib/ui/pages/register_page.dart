@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/shared/theme.dart';
 import 'package:rbac_flutter/ui/widgets/custom_auth_description.dart';
 import 'package:rbac_flutter/ui/widgets/custom_auth_navigation.dart';
@@ -20,8 +22,11 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final _formKey = GlobalKey<FormState>();
 
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController emailController = TextEditingController(text: "");
+  final TextEditingController nameController = TextEditingController(text: "");
+  final TextEditingController passwordController = TextEditingController(
+    text: "",
+  );
   final TextEditingController confirmPasswordController =
       TextEditingController();
 
@@ -29,15 +34,40 @@ class _RegisterPageState extends State<RegisterPage> {
   bool obscureConPass = true;
 
   void _submitForm() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Form submitted successfully!")));
-    }
+    context.read<AuthCubit>().signUp(
+      email: emailController.text,
+      password: passwordController.text,
+      name: nameController.text,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    Widget submitButton() {
+      return BlocConsumer<AuthCubit, AuthState>(
+        listener: (context, state) {
+          if (state is AuthSuccess) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              "/main",
+              (route) => false,
+            );
+          } else if (state is AuthFailed) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(backgroundColor: kRedColor, content: Text(state.error)),
+            );
+          }
+        },
+        builder: (context, state) {
+          if (state is AuthLoading) {
+            return Center(child: CircularProgressIndicator());
+          }
+
+          return CustomButton(textButton: "Sign Up", onPressed: _submitForm);
+        },
+      );
+    }
+
     return Scaffold(
       backgroundColor: kBackgroundColor,
       body: SafeArea(
@@ -55,6 +85,18 @@ class _RegisterPageState extends State<RegisterPage> {
                         "Create an account so you can\nexplore all the existing jobs",
                   ),
                   SizedBox(height: 40),
+                  CustomInput(
+                    controller: nameController,
+                    textInputType: TextInputType.name,
+                    hint: "Full name",
+                    textInputAction: TextInputAction.next,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Full Name cannot be empty";
+                      }
+                      return null;
+                    },
+                  ),
                   CustomInput(
                     controller: emailController,
                     textInputType: TextInputType.emailAddress,
@@ -116,7 +158,7 @@ class _RegisterPageState extends State<RegisterPage> {
                       return null;
                     },
                   ),
-                  CustomButton(textButton: "Sign Up", onPressed: _submitForm),
+                  submitButton(),
                   CustomAuthNavigation(
                     url: "/login",
                     title: "Already have an account",

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/shared/theme.dart';
 import 'package:rbac_flutter/ui/widgets/custom_auth_description.dart';
 import 'package:rbac_flutter/ui/widgets/custom_auth_navigation.dart';
@@ -21,19 +23,41 @@ class _LoginPageState extends State<LoginPage> {
   bool obscurePass = true;
   bool obscureConPass = true;
 
-  void _submitForm() {
-    if (_formKey.currentState!.validate()) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text("Form submitted successfully!")));
-
-      // Navigasi ke halaman baru hanya jika validasi sukses
-      Navigator.pushNamed(context, "/main");
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
+    Widget submitButton() {
+      return BlocConsumer<AuthCubit, AuthState>(
+        listener: (context, state) {
+          if (state is AuthSuccess) {
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              "/main",
+              (route) => false,
+            );
+          } else if (state is AuthFailed) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(backgroundColor: kRedColor, content: Text(state.error)),
+            );
+          }
+        },
+        builder: (context, state) {
+          if (state is AuthLoading) {
+            return Center(child: CircularProgressIndicator());
+          }
+
+          return CustomButton(
+            textButton: "Login",
+            onPressed: () {
+              context.read<AuthCubit>().signIn(
+                email: emailController.text,
+                password: passwordController.text,
+              );
+            },
+          );
+        },
+      );
+    }
+
     return Scaffold(
       backgroundColor: kBackgroundColor,
       body: SafeArea(
@@ -111,7 +135,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
             ),
-            CustomButton(textButton: "Sign In", onPressed: _submitForm),
+            submitButton(),
             CustomAuthNavigation(url: "/register", title: "Create new Account"),
             Container(
               margin: EdgeInsets.only(bottom: 10),
