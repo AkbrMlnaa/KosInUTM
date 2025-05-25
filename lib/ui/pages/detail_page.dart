@@ -168,7 +168,7 @@ class DetailPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "IDR 250.000",
+                          "Rp. 550.000",
                           style: blackTextStyle.copyWith(
                             fontSize: 18,
                             fontWeight: medium,
@@ -185,8 +185,10 @@ class DetailPage extends StatelessWidget {
                   // NOTE: BOOK BUTTON
                   CustomButton(
                     backgroudColor: kPrimaryColor,
-                    textButton: "Book Now",
-                    onPressed: () {},
+                    textButton: "Sewa Sekarang",
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
                     width: 170,
                   ),
                 ],

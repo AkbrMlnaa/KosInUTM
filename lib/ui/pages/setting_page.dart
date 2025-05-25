@@ -3,46 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/shared/theme.dart';
-import 'package:rbac_flutter/ui/pages/transaction_page.dart';
-import 'package:rbac_flutter/ui/pages/wallet_page.dart';
-import 'package:rbac_flutter/ui/widgets/custom_button.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    Widget dynamicMenu() {
-      return BlocBuilder<AuthCubit, AuthState>(
-        builder: (context, state) {
-          if (state is AuthSuccess) {
-            final userRole = state.user.role;
-
-            return GestureDetector(
-              onTap: () {
-                if (userRole == "admin") {
-                  context.read<PageCubit>().setPage(0);
-                } else if (userRole == "pengelola_kost") {
-                  context.read<PageCubit>().setPage(1);
-                } else {
-                  context.read<PageCubit>().setPage(2);
-                }
-              },
-              child: Text(
-                userRole == "admin"
-                    ? "Aku Admin"
-                    : userRole == "pengelola_kost"
-                    ? "Kelola Kost"
-                    : "Daftarkan Kost Anda",
-              ),
-            );
-          } else {
-            return SizedBox.shrink(); // Atau widget lain jika state tidak sukses
-          }
-        },
-      );
-    }
-
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthFailed) {
@@ -51,7 +17,6 @@ class SettingPage extends StatelessWidget {
           );
         } else if (state is AuthInitial) {
           context.read<PageCubit>().setPage(0);
-
           Navigator.pushNamedAndRemoveUntil(
             context,
             "/login",
@@ -61,26 +26,131 @@ class SettingPage extends StatelessWidget {
       },
       builder: (context, state) {
         if (state is AuthLoading) {
-          return Center(child: CircularProgressIndicator());
+          return const Center(child: CircularProgressIndicator());
         }
 
-        return Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Center(
-              child: CustomButton(
-                textButton: "Log Out",
-                onPressed: () {
-                  context.read<AuthCubit>().signOut();
-                },
-                width: 220,
+        String userName = "Nama User";
+        String userRole = "-";
+
+        if (state is AuthSuccess) {
+          userName = state.user.name;
+          userRole = state.user.role;
+        }
+
+        return Scaffold(
+          appBar: AppBar(
+            centerTitle: true,
+            title: Text(
+              "Profile",
+              style: purpleTextStyle.copyWith(fontWeight: bold),
+            ),
+          ),
+          body: SingleChildScrollView(
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  const SizedBox(height: 16),
+                  CircleAvatar(
+                    radius: 60,
+                    backgroundColor: Colors.grey[300],
+                    child: const Icon(Icons.person, size: 60, color: Colors.white),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    userName,
+                    style: blackTextStyle.copyWith(fontWeight: bold, fontSize: 18),
+                  ),
+                  Text(
+                    " $userRole",
+                    style: greyTextStyle,
+                  ),
+                  const SizedBox(height: 24),
+
+                  /// Contoh penggunaan MenuProfile
+                  MenuProfile(
+                    leadingIcon: Icons.edit,
+                    trailingIcon: Icons.chevron_right,
+                    title: "Edit Profile",
+                    onTap: () {
+                      Navigator.pushNamed(context, "/edit-profile");
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  MenuProfile(
+                    leadingIcon: Icons.lock,
+                    trailingIcon: Icons.chevron_right,
+                    title: "Ganti Password",
+                    onTap: () {
+                      Navigator.pushNamed(context, "/change-password");
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  MenuProfile(
+                    leadingIcon: Icons.logout,
+                    title: "Log Out",
+                    titleColor: Colors.red,
+                    onTap: () {
+                      context.read<AuthCubit>().signOut();
+                    },
+                  ),
+                ],
               ),
             ),
-            SizedBox(height: 25),
-            dynamicMenu(),
-          ],
+          ),
         );
       },
+    );
+  }
+}
+
+class MenuProfile extends StatelessWidget {
+  final IconData leadingIcon;
+  final IconData? trailingIcon;
+  final String title;
+  final VoidCallback onTap;
+  final Color? titleColor;
+
+  const MenuProfile({
+    super.key,
+    required this.leadingIcon,
+    this.trailingIcon,
+    required this.title,
+    required this.onTap,
+    this.titleColor,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      onTap: onTap,
+      leading: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          color: Colors.grey[200],
+          borderRadius: BorderRadius.circular(100),
+        ),
+        child: Icon(leadingIcon, color: kPrimaryColor, size: 20),
+      ),
+      title: Text(
+        title,
+        style: blackTextStyle.copyWith(
+          fontWeight: semiBold,
+          color: titleColor ?? Colors.black,
+        ),
+      ),
+      trailing: trailingIcon != null
+          ? Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: Colors.grey[200],
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: Icon(trailingIcon, color: kPrimaryColor, size: 20),
+            )
+          : null,
     );
   }
 }
