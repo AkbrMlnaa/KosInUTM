@@ -40,7 +40,7 @@ class HomePage extends StatelessWidget {
                               ? "Aku Admin"
                               : state.user.role == "pengelola_kost"
                               ? "Owner Kost"
-                              : "",
+                              : "Hello World",
 
                           style: greyTextStyle.copyWith(
                             fontSize: 16,
