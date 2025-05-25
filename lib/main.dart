@@ -4,10 +4,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/firebase_options.dart';
+import 'package:rbac_flutter/ui/pages/change_password_page.dart';
+import 'package:rbac_flutter/ui/pages/edit_profile_page.dart';
 import 'package:rbac_flutter/ui/pages/get_started_page.dart';
 import 'package:rbac_flutter/ui/pages/login_page.dart';
 import 'package:rbac_flutter/ui/pages/main_page.dart';
-
 import 'package:rbac_flutter/ui/pages/register_page.dart';
 import 'package:rbac_flutter/ui/pages/splash_page.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -39,6 +40,8 @@ class MyApp extends StatelessWidget {
           "/login": (context) => LoginPage(),
           "/register": (context) => RegisterPage(),
           "/main": (context) => MainPage(),
+          "/change-password": (context) => ChangePasswordPage(),
+          "/edit-profile": (context) => EditProfilePage(),
         },
       ),
     );

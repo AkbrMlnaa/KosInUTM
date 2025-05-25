@@ -3,7 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/ui/pages/home_page.dart';
 import 'package:rbac_flutter/ui/pages/setting_page.dart';
-import 'package:rbac_flutter/ui/pages/transaction_page.dart';
+import 'package:rbac_flutter/ui/pages/management_page.dart';
 import 'package:rbac_flutter/ui/pages/wallet_page.dart';
 import 'package:rbac_flutter/ui/widgets/custom_button_navigation.dart';
 import '../../shared/theme.dart';
@@ -19,7 +19,7 @@ class MainPage extends StatelessWidget {
           return HomePage();
           break;
         case 1:
-          return TransactionPage();
+          return ManagementPage();
           break;
         case 2:
           return WalletPage();
