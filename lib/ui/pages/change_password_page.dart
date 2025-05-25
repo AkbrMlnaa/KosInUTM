@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:rbac_flutter/ui/widgets/custom_button.dart';
 import '../../shared/theme.dart';
 import '../widgets/custom_input.dart';
 
@@ -137,22 +138,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 },
               ),
               const SizedBox(height: 20),
-              ElevatedButton(
+              CustomButton(
+                textButton: "Simpan Password",
                 onPressed: _changePassword,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: kPrimaryColor,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(defaultRadius),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 40,
-                    vertical: 14,
-                  ),
-                ),
-                child: Text(
-                  'Simpan Password',
-                  style: whiteTextStyle.copyWith(fontWeight: bold),
-                ),
+                width: 300,
               ),
             ],
           ),

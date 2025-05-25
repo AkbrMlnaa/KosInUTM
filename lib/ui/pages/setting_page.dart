@@ -7,6 +7,43 @@ import 'package:rbac_flutter/shared/theme.dart';
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
 
+  Widget dynemicMenu() {
+    return BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, state) {
+        if (state is AuthSuccess) {
+          final userRole = state.user.role;
+
+          IconData menuIcon;
+          String menuTitle;
+          VoidCallback menuOntap;
+
+          if (userRole == "admin") {
+            menuIcon = Icons.admin_panel_settings;
+            menuTitle = "Admin Dashboard";
+            menuOntap = () {};
+          } else if (userRole == "pengelola_kost") {
+            menuIcon = Icons.home_work;
+            menuTitle = "Kelola Kost";
+            menuOntap = () {};
+          } else {
+            menuIcon = Icons.add_home_work;
+            menuTitle = "Daftarkan Kost Anda";
+            menuOntap = () {};
+          }
+
+          return MenuProfile(
+            trailingIcon: Icons.chevron_right,
+            leadingIcon: menuIcon,
+            title: menuTitle,
+            onTap: menuOntap,
+          );
+        } else {
+          return SizedBox.shrink();
+        }
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocConsumer<AuthCubit, AuthState>(
@@ -69,7 +106,6 @@ class SettingPage extends StatelessWidget {
                       fontSize: 18,
                     ),
                   ),
-                  Text(" $userRole", style: greyTextStyle),
                   const SizedBox(height: 24),
 
                   /// Contoh penggunaan MenuProfile
@@ -90,6 +126,8 @@ class SettingPage extends StatelessWidget {
                       Navigator.pushNamed(context, "/change-password");
                     },
                   ),
+                  const SizedBox(height: 12),
+                  dynemicMenu(),
                   const SizedBox(height: 12),
                   MenuProfile(
                     leadingIcon: Icons.logout,
