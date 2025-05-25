@@ -14,7 +14,8 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _oldPasswordController = TextEditingController();
   final TextEditingController _newPasswordController = TextEditingController();
-  final TextEditingController _confirmPasswordController = TextEditingController();
+  final TextEditingController _confirmPasswordController =
+      TextEditingController();
 
   bool _obscureOld = true;
   bool _obscureNew = true;
@@ -49,9 +50,9 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           _newPasswordController.clear();
           _confirmPasswordController.clear();
         } catch (e) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Gagal memperbarui password')),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text('Gagal memperbarui password')));
         }
       }
     }
@@ -60,8 +61,12 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: kBackgroundColor,
       appBar: AppBar(
-        title: Text('Ganti Password', style: purpleTextStyle.copyWith(fontWeight: bold)),
+        title: Text(
+          'Ganti Password',
+          style: purpleTextStyle.copyWith(fontWeight: bold),
+        ),
         centerTitle: true,
       ),
       body: Padding(
@@ -96,7 +101,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                 hint: 'Password Baru',
                 obscure: _obscureNew,
                 iconSuffix: true,
-                onPressed: () { 
+                onPressed: () {
                   setState(() {
                     _obscureNew = !_obscureNew;
                   });
@@ -139,7 +144,10 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(defaultRadius),
                   ),
-                  padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 14,
+                  ),
                 ),
                 child: Text(
                   'Simpan Password',

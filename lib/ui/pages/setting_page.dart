@@ -38,6 +38,7 @@ class SettingPage extends StatelessWidget {
         }
 
         return Scaffold(
+          backgroundColor: kBackgroundColor,
           appBar: AppBar(
             centerTitle: true,
             title: Text(
@@ -53,18 +54,22 @@ class SettingPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   CircleAvatar(
                     radius: 60,
-                    backgroundColor: Colors.grey[300],
-                    child: const Icon(Icons.person, size: 60, color: Colors.white),
+                    backgroundColor: kGreyColor.withOpacity(.2),
+                    child: const Icon(
+                      Icons.person,
+                      size: 60,
+                      color: Colors.white,
+                    ),
                   ),
                   const SizedBox(height: 12),
                   Text(
                     userName,
-                    style: blackTextStyle.copyWith(fontWeight: bold, fontSize: 18),
+                    style: blackTextStyle.copyWith(
+                      fontWeight: bold,
+                      fontSize: 18,
+                    ),
                   ),
-                  Text(
-                    " $userRole",
-                    style: greyTextStyle,
-                  ),
+                  Text(" $userRole", style: greyTextStyle),
                   const SizedBox(height: 24),
 
                   /// Contoh penggunaan MenuProfile
@@ -140,17 +145,18 @@ class MenuProfile extends StatelessWidget {
           color: titleColor ?? Colors.black,
         ),
       ),
-      trailing: trailingIcon != null
-          ? Container(
-              width: 40,
-              height: 40,
-              decoration: BoxDecoration(
-                color: Colors.grey[200],
-                borderRadius: BorderRadius.circular(100),
-              ),
-              child: Icon(trailingIcon, color: kPrimaryColor, size: 20),
-            )
-          : null,
+      trailing:
+          trailingIcon != null
+              ? Container(
+                width: 40,
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.grey[200],
+                  borderRadius: BorderRadius.circular(100),
+                ),
+                child: Icon(trailingIcon, color: kPrimaryColor, size: 20),
+              )
+              : null,
     );
   }
 }

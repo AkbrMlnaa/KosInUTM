@@ -39,7 +39,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
     if (user != null) {
       emailController.text = user.email ?? '';
 
-      final doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+      final doc =
+          await FirebaseFirestore.instance
+              .collection('users')
+              .doc(user.uid)
+              .get();
       if (doc.exists) {
         final data = doc.data();
         nameController.text = data?['name'] ?? user.displayName ?? '';
@@ -59,13 +63,16 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> _pickImage(ImageSource source) async {
     final permissionGranted = await _requestPermissions(source);
     if (!permissionGranted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Izin akses ditolak.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Izin akses ditolak.')));
       return;
     }
 
-    final pickedFile = await _picker.pickImage(source: source, imageQuality: 70);
+    final pickedFile = await _picker.pickImage(
+      source: source,
+      imageQuality: 70,
+    );
     if (pickedFile != null) {
       setState(() {
         _selectedImage = File(pickedFile.path);
@@ -76,13 +83,15 @@ class _EditProfilePageState extends State<EditProfilePage> {
   Future<void> _pickImageFromFilePicker() async {
     final permissionGranted = await _requestPermissions(ImageSource.gallery);
     if (!permissionGranted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Izin akses ditolak.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Izin akses ditolak.')));
       return;
     }
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles(type: FileType.image);
+    FilePickerResult? result = await FilePicker.platform.pickFiles(
+      type: FileType.image,
+    );
 
     if (result != null && result.files.single.path != null) {
       setState(() {
@@ -97,7 +106,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
       return status.isGranted;
     } else {
       if (Platform.isAndroid) {
-        final sdkInt = int.tryParse(Platform.version.split(" ").first.split(".").first) ?? 0;
+        final sdkInt =
+            int.tryParse(Platform.version.split(" ").first.split(".").first) ??
+            0;
         if (sdkInt >= 33) {
           final status = await Permission.photos.request();
           return status.isGranted;
@@ -116,12 +127,17 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final cloudName = 'dxrl1pykq';
     final uploadPreset = 'upload_image';
 
-    final url = Uri.parse("https://api.cloudinary.com/v1_1/$cloudName/image/upload");
+    final url = Uri.parse(
+      "https://api.cloudinary.com/v1_1/$cloudName/image/upload",
+    );
     final mimeTypeData = lookupMimeType(imageFile.path)?.split('/');
 
-    final imageUploadRequest = http.MultipartRequest('POST', url)
-      ..fields['upload_preset'] = uploadPreset
-      ..files.add(await http.MultipartFile.fromPath('file', imageFile.path));
+    final imageUploadRequest =
+        http.MultipartRequest('POST', url)
+          ..fields['upload_preset'] = uploadPreset
+          ..files.add(
+            await http.MultipartFile.fromPath('file', imageFile.path),
+          );
 
     final response = await imageUploadRequest.send();
 
@@ -203,9 +219,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
       );
       Navigator.pop(context);
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Gagal memperbarui profil: $e')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal memperbarui profil: $e')));
     }
   }
 
@@ -214,6 +230,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     final user = FirebaseAuth.instance.currentUser;
 
     return Scaffold(
+      backgroundColor: kBackgroundColor,
       appBar: AppBar(
         centerTitle: true,
         title: Text(
@@ -232,14 +249,21 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   CircleAvatar(
                     radius: 60,
                     backgroundColor: Colors.grey[300],
-                    backgroundImage: _selectedImage != null
-                        ? FileImage(_selectedImage!)
-                        : (user?.photoURL != null
-                            ? NetworkImage(user!.photoURL!)
-                            : null) as ImageProvider?,
-                    child: (_selectedImage == null && (user?.photoURL == null))
-                        ? const Icon(Icons.person, size: 60, color: Colors.white)
-                        : null,
+                    backgroundImage:
+                        _selectedImage != null
+                            ? FileImage(_selectedImage!)
+                            : (user?.photoURL != null
+                                    ? NetworkImage(user!.photoURL!)
+                                    : null)
+                                as ImageProvider?,
+                    child:
+                        (_selectedImage == null && (user?.photoURL == null))
+                            ? const Icon(
+                              Icons.person,
+                              size: 60,
+                              color: Colors.white,
+                            )
+                            : null,
                   ),
                   Positioned(
                     bottom: 0,
@@ -252,7 +276,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           color: kPrimaryColor,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
+                        child: const Icon(
+                          Icons.camera_alt,
+                          color: Colors.white,
+                          size: 20,
+                        ),
                       ),
                     ),
                   ),
