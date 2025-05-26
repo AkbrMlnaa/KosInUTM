@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/shared/theme.dart';
+import 'package:rbac_flutter/ui/pages/kost_owner_register_page.dart';
 
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
@@ -28,7 +29,14 @@ class SettingPage extends StatelessWidget {
           } else {
             menuIcon = Icons.add_home_work;
             menuTitle = "Daftarkan Kost Anda";
-            menuOntap = () {};
+            menuOntap = () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => KostOwnerRegisterPage(),
+                ),
+              );
+            };
           }
 
           return MenuProfile(
