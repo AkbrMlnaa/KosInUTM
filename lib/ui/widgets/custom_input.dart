@@ -12,10 +12,12 @@ class CustomInput extends StatelessWidget {
     this.iconSuffix = false,
     this.onPressed,
     this.validator,
+    this.maxLine = 1,
   });
 
   final String? Function(String?)? validator;
 
+  final int maxLine;
   final TextEditingController controller;
   final TextInputType textInputType;
   final TextInputAction textInputAction;
@@ -29,6 +31,7 @@ class CustomInput extends StatelessWidget {
     return Container(
       margin: EdgeInsets.only(bottom: 20),
       child: TextFormField(
+        maxLines: maxLine,
         controller: controller,
         keyboardType: textInputType,
         textInputAction: textInputAction,

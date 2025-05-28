@@ -237,6 +237,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
           'Edit Profile',
           style: purpleTextStyle.copyWith(fontWeight: bold),
         ),
+        backgroundColor: kBackgroundColor,
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
