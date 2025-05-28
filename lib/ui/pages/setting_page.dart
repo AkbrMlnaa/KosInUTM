@@ -90,6 +90,7 @@ class SettingPage extends StatelessWidget {
               "Profile",
               style: purpleTextStyle.copyWith(fontWeight: bold),
             ),
+            backgroundColor: kBackgroundColor,
           ),
           body: SingleChildScrollView(
             child: Container(

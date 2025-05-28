@@ -8,10 +8,10 @@ class OwnerKostModel extends Equatable {
   final String alamat;
   final String userId;
   final String status;
-  final DateTime? createdAt;
+  final DateTime createdAt;
   final DateTime? updatedAt;
 
-  OwnerKostModel({
+  const OwnerKostModel({
     required this.id,
     required this.fullname,
     required this.noTelp,
@@ -19,9 +19,38 @@ class OwnerKostModel extends Equatable {
     required this.alamat,
     required this.userId,
     required this.status,
-    this.createdAt,
+    required this.createdAt,
     this.updatedAt,
   });
+
+  factory OwnerKostModel.fromJson(Map<String, dynamic> json) {
+    return OwnerKostModel(
+      id: json['id'],
+      fullname: json['fullname'],
+      noTelp: json['noTelp'],
+      nik: json['nik'],
+      alamat: json['alamat'],
+      userId: json['userId'],
+      status: json['status'],
+      createdAt: DateTime.parse(json['createdAt']),
+      updatedAt:
+          json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : null,
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'fullname': fullname,
+      'noTelp': noTelp,
+      'nik': nik,
+      'alamat': alamat,
+      'userId': userId,
+      'status': status,
+      'createdAt': createdAt.toIso8601String(),
+      'updatedAt': updatedAt?.toIso8601String(),
+    };
+  }
 
   @override
   List<Object?> get props => [
@@ -35,38 +64,4 @@ class OwnerKostModel extends Equatable {
     createdAt,
     updatedAt,
   ];
-
-  factory OwnerKostModel.fromJson(Map<String, dynamic> json) {
-    return OwnerKostModel(
-      id: json['id'] as int,
-      fullname: json['fullname'] as String,
-      noTelp: json['noTelp'] as String,
-      nik: json['nik'] as String,
-      alamat: json['alamat'] as String,
-      userId: json['userId'] as String,
-      status: json['status'] as String,
-      createdAt:
-          json['createdAt'] != null
-              ? DateTime.parse(json['createdAt'] as String)
-              : null,
-      updatedAt:
-          json['updatedAt'] != null
-              ? DateTime.parse(json['updatedAt'] as String)
-              : null,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'fullname': fullname,
-      'noTelp': noTelp,
-      'nik': nik,
-      'alamat': alamat,
-      'userId': userId,
-      'status': status,
-      'createdAt': createdAt?.toIso8601String(),
-      'updatedAt': updatedAt?.toIso8601String(),
-    };
-  }
 }

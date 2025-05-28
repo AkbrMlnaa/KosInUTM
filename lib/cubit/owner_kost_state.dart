@@ -4,20 +4,29 @@ sealed class OwnerKostState extends Equatable {
   const OwnerKostState();
 
   @override
-  List<Object> get props => [];
+  List<Object?> get props => [];
 }
 
 final class OwnerKostInitial extends OwnerKostState {}
 
 class OwnerKostLoading extends OwnerKostState {}
 
+class OwnerKostLoaded extends OwnerKostState {
+  final OwnerKostModel? kostOwner;
+
+  const OwnerKostLoaded(this.kostOwner);
+
+  @override
+  List<Object?> get props => [kostOwner];
+}
+
 class OwnerKostSuccess extends OwnerKostState {
-  final OwnerKostModel ownerKost;
+  final OwnerKostModel? ownerKost;
 
   OwnerKostSuccess(this.ownerKost);
 
   @override
-  List<Object> get props => [ownerKost];
+  List<Object?> get props => [ownerKost];
 }
 
 class OwnerKostFailed extends OwnerKostState {

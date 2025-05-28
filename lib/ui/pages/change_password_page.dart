@@ -69,6 +69,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
           style: purpleTextStyle.copyWith(fontWeight: bold),
         ),
         centerTitle: true,
+        backgroundColor: kBackgroundColor,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
