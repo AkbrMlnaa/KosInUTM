@@ -116,9 +116,7 @@ class _KostOwnerRegisterPageState extends State<KostOwnerRegisterPage> {
   }
 
   void _deleteOwnerKost(String userId) {
-    // <<< GANTI DARI `int ownerId` MENJADI `String userId`
     context.read<OwnerKostCubit>().deleteOwnerKost(userId);
-    // Navigator.pop(context);
   }
 
   Widget _buildRegistrationForm(BuildContext context, bool isLoading) {
