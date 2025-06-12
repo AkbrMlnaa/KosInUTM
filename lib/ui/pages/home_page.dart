@@ -10,65 +10,72 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget header() {
-      return BlocBuilder<AuthCubit, AuthState>(
-        builder: (context, state) {
-          if (state is AuthSuccess) {
-            return Container(
-              margin: EdgeInsets.only(
-                left: defaultMargin,
-                right: defaultMargin,
-                top: 30,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "Hi, ${state.user.name}",
-                          style: blackTextStyle.copyWith(
-                            fontSize: 24,
-                            fontWeight: semiBold,
-                          ),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        SizedBox(height: 6),
-                        Text(
-                          state.user.role == "admin"
-                              ? "Aku Admin"
-                              : state.user.role == "pengelola_kost"
+Widget header() {
+  return BlocBuilder<AuthCubit, AuthState>(
+    builder: (context, state) {
+      if (state is AuthSuccess) {
+        ImageProvider profileImage;
+        if (state.user.photoUrl != null && state.user.photoUrl != '') {
+          profileImage = NetworkImage(state.user.photoUrl.toString());
+        } else {
+          profileImage = AssetImage("assets/image_profile.png");
+        }
+
+        return Container(
+          margin: EdgeInsets.only(
+            left: defaultMargin,
+            right: defaultMargin,
+            top: 30,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Hi, ${state.user.name}",
+                      style: blackTextStyle.copyWith(
+                        fontSize: 24,
+                        fontWeight: semiBold,
+                      ),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    SizedBox(height: 6),
+                    Text(
+                      state.user.role == "admin"
+                          ? "Aku Admin"
+                          : state.user.role == "pengelola_kost"
                               ? "Owner Kost"
                               : "Hello World",
-
-                          style: greyTextStyle.copyWith(
-                            fontSize: 16,
-                            fontWeight: light,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Container(
-                    width: 60,
-                    height: 60,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage("assets/image_profile.png"),
+                      style: greyTextStyle.copyWith(
+                        fontSize: 16,
+                        fontWeight: light,
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            );
-          } else {
-            return SizedBox();
-          }
-        },
-      );
-    }
+              Container(
+                width: 60,
+                height: 60,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  image: DecorationImage(
+                    image: profileImage,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      } else {
+        return SizedBox();
+      }
+    },
+  );
+}
 
     Widget popularHouse() {
       return Container(
@@ -158,6 +165,12 @@ class HomePage extends StatelessWidget {
       );
     }
 
-    return ListView(children: [header(), popularHouse(), newHouse()]);
+    return ListView(
+      children: [
+        header(),
+        popularHouse(),
+        newHouse(),
+      ],
+    );
   }
 }

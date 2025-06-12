@@ -5,6 +5,7 @@ import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/cubit/owner_kost_cubit.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/firebase_options.dart';
+import 'package:rbac_flutter/ui/pages/add_kos.dart';
 import 'package:rbac_flutter/ui/pages/change_password_page.dart';
 import 'package:rbac_flutter/ui/pages/edit_profile_page.dart';
 import 'package:rbac_flutter/ui/pages/get_started_page.dart';
@@ -24,7 +25,7 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
 
-  // This widget is the root of your application.
+
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
@@ -46,6 +47,7 @@ class MyApp extends StatelessWidget {
           "/change-password": (context) => ChangePasswordPage(),
           "/edit-profile": (context) => EditProfilePage(),
           "/kost-owner-register": (context) => KostOwnerRegisterPage(),
+          "/add-kos": (context) => AddKos(),
         },
       ),
     );

@@ -1,11 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:http/http.dart' as http;
-import 'package:mime/mime.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -39,17 +37,12 @@ class _EditProfilePageState extends State<EditProfilePage> {
     if (user != null) {
       emailController.text = user.email ?? '';
 
-      final doc =
-          await FirebaseFirestore.instance
-              .collection('users')
-              .doc(user.uid)
-              .get();
-      if (doc.exists) {
-        final data = doc.data();
-        nameController.text = data?['name'] ?? user.displayName ?? '';
-      } else {
-        nameController.text = user.displayName ?? '';
-      }
+      final doc = await FirebaseFirestore.instance
+          .collection('users')
+          .doc(user.uid)
+          .get();
+
+      nameController.text = doc.data()?['name'] ?? user.displayName ?? '';
     }
   }
 
@@ -61,11 +54,10 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Future<void> _pickImage(ImageSource source) async {
-    final permissionGranted = await _requestPermissions(source);
-    if (!permissionGranted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Izin akses ditolak.')));
+    if (!await _requestPermissions(source)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Izin akses ditolak.')),
+      );
       return;
     }
 
@@ -73,6 +65,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       source: source,
       imageQuality: 70,
     );
+
     if (pickedFile != null) {
       setState(() {
         _selectedImage = File(pickedFile.path);
@@ -81,113 +74,85 @@ class _EditProfilePageState extends State<EditProfilePage> {
   }
 
   Future<void> _pickImageFromFilePicker() async {
-    final permissionGranted = await _requestPermissions(ImageSource.gallery);
-    if (!permissionGranted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('Izin akses ditolak.')));
+    if (!await _requestPermissions(ImageSource.gallery)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Izin akses ditolak.')),
+      );
       return;
     }
 
-    FilePickerResult? result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-    );
+    final result = await FilePicker.platform.pickFiles(type: FileType.image);
+    final path = result?.files.single.path;
 
-    if (result != null && result.files.single.path != null) {
+    if (path != null) {
       setState(() {
-        _selectedImage = File(result.files.single.path!);
+        _selectedImage = File(path);
       });
     }
   }
 
   Future<bool> _requestPermissions(ImageSource source) async {
     if (source == ImageSource.camera) {
-      final status = await Permission.camera.request();
-      return status.isGranted;
-    } else {
-      if (Platform.isAndroid) {
-        final sdkInt =
-            int.tryParse(Platform.version.split(" ").first.split(".").first) ??
-            0;
-        if (sdkInt >= 33) {
-          final status = await Permission.photos.request();
-          return status.isGranted;
-        } else {
-          final status = await Permission.storage.request();
-          return status.isGranted;
-        }
-      } else {
-        final status = await Permission.photos.request();
-        return status.isGranted;
-      }
+      return await Permission.camera.request().isGranted;
     }
+    return await Permission.photos.request().isGranted;
   }
 
   Future<String?> _uploadToCloudinary(File imageFile) async {
-    final cloudName = 'dxrl1pykq';
-    final uploadPreset = 'upload_image';
-
     final url = Uri.parse(
-      "https://api.cloudinary.com/v1_1/$cloudName/image/upload",
-    );
-    final mimeTypeData = lookupMimeType(imageFile.path)?.split('/');
+        "https://api.cloudinary.com/v1_1/dxrl1pykq/image/upload");
 
-    final imageUploadRequest =
-        http.MultipartRequest('POST', url)
-          ..fields['upload_preset'] = uploadPreset
-          ..files.add(
-            await http.MultipartFile.fromPath('file', imageFile.path),
-          );
+    final request = http.MultipartRequest('POST', url)
+      ..fields['upload_preset'] = 'upload_image'
+      ..files.add(await http.MultipartFile.fromPath('file', imageFile.path));
 
-    final response = await imageUploadRequest.send();
+    final response = await request.send();
 
     if (response.statusCode == 200) {
       final res = await http.Response.fromStream(response);
       final data = json.decode(res.body);
       return data['secure_url'];
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal upload ke Cloudinary')),
-      );
-      return null;
     }
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Gagal upload ke Cloudinary')),
+    );
+    return null;
   }
 
   void _showImageSourceDialog() {
     showModalBottomSheet(
       context: context,
-      builder: (_) {
-        return SafeArea(
-          child: Wrap(
-            children: [
-              ListTile(
-                leading: const Icon(Icons.camera_alt),
-                title: const Text('Kamera'),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImage(ImageSource.camera);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.photo),
-                title: const Text('Galeri'),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImage(ImageSource.gallery);
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.folder),
-                title: const Text('Pilih File'),
-                onTap: () {
-                  Navigator.pop(context);
-                  _pickImageFromFilePicker();
-                },
-              ),
-            ],
-          ),
-        );
-      },
+      builder: (_) => SafeArea(
+        child: Wrap(
+          children: [
+            ListTile(
+              leading: const Icon(Icons.camera_alt),
+              title: const Text('Kamera'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.camera);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo),
+              title: const Text('Galeri'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImage(ImageSource.gallery);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.folder),
+              title: const Text('Pilih File'),
+              onTap: () {
+                Navigator.pop(context);
+                _pickImageFromFilePicker();
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -204,9 +169,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       }
 
       await user.updateDisplayName(nameController.text);
-      if (imageUrl != null) {
-        await user.updatePhotoURL(imageUrl);
-      }
+      if (imageUrl != null) await user.updatePhotoURL(imageUrl);
 
       await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
         'name': nameController.text,
@@ -219,9 +182,9 @@ class _EditProfilePageState extends State<EditProfilePage> {
       );
       Navigator.pop(context);
     } catch (e) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Gagal memperbarui profil: $e')));
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal memperbarui profil: $e')),
+      );
     }
   }
 
@@ -233,10 +196,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
       backgroundColor: kBackgroundColor,
       appBar: AppBar(
         centerTitle: true,
-        title: Text(
-          'Edit Profile',
-          style: purpleTextStyle.copyWith(fontWeight: bold),
-        ),
+        title: Text('Edit Profile', style: purpleTextStyle.copyWith(fontWeight: bold)),
         backgroundColor: kBackgroundColor,
       ),
       body: SingleChildScrollView(
@@ -250,21 +210,14 @@ class _EditProfilePageState extends State<EditProfilePage> {
                   CircleAvatar(
                     radius: 60,
                     backgroundColor: Colors.grey[300],
-                    backgroundImage:
-                        _selectedImage != null
-                            ? FileImage(_selectedImage!)
-                            : (user?.photoURL != null
-                                    ? NetworkImage(user!.photoURL!)
-                                    : null)
-                                as ImageProvider?,
-                    child:
-                        (_selectedImage == null && (user?.photoURL == null))
-                            ? const Icon(
-                              Icons.person,
-                              size: 60,
-                              color: Colors.white,
-                            )
-                            : null,
+                    backgroundImage: _selectedImage != null
+                        ? FileImage(_selectedImage!)
+                        : (user?.photoURL != null
+                            ? NetworkImage(user!.photoURL!)
+                            : null) as ImageProvider?,
+                    child: (_selectedImage == null && user?.photoURL == null)
+                        ? const Icon(Icons.person, size: 60, color: Colors.white)
+                        : null,
                   ),
                   Positioned(
                     bottom: 0,
@@ -277,11 +230,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                           color: kPrimaryColor,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(
-                          Icons.camera_alt,
-                          color: Colors.white,
-                          size: 20,
-                        ),
+                        child: const Icon(Icons.camera_alt, color: Colors.white, size: 20),
                       ),
                     ),
                   ),
@@ -293,12 +242,8 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 textInputType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 hint: "Nama Lengkap",
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Nama tidak boleh kosong';
-                  }
-                  return null;
-                },
+                validator: (value) =>
+                    (value == null || value.isEmpty) ? 'Nama tidak boleh kosong' : null,
               ),
               CustomInput(
                 controller: emailController,
@@ -306,19 +251,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
                 textInputAction: TextInputAction.done,
                 hint: "Email",
                 validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'Email tidak boleh kosong';
-                  } else if (!value.contains('@')) {
-                    return 'Format email tidak valid';
-                  }
+                  if (value == null || value.isEmpty) return 'Email tidak boleh kosong';
+                  if (!value.contains('@')) return 'Format email tidak valid';
                   return null;
                 },
               ),
               const SizedBox(height: 20),
-              CustomButton(
-                textButton: "Simpan Perubahan",
-                onPressed: _saveProfile,
-              ),
+              CustomButton(textButton: "Simpan Perubahan", onPressed: _saveProfile),
             ],
           ),
         ),
