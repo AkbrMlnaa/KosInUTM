@@ -64,7 +64,7 @@ class _LoginPageState extends State<LoginPage> {
         child: ListView(
           padding: EdgeInsets.symmetric(horizontal: defaultMargin),
           children: [
-            CustomAuthTitle(title: "Akbar suka TT"),
+            CustomAuthTitle(title: "Login"),
             CustomAuthDescription(
               description: "Welcome back you’ve\nbeen missed!",
             ),
