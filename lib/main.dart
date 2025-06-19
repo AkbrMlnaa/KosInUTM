@@ -19,7 +19,7 @@ import 'package:rbac_flutter/ui/pages/register_page.dart';
 import 'package:rbac_flutter/ui/pages/splash_page.dart';
 import 'package:google_fonts/google_fonts.dart';
 
- void main() async {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(MyApp());
@@ -27,7 +27,6 @@ import 'package:google_fonts/google_fonts.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({Key? key}) : super(key: key);
-
 
   @override
   Widget build(BuildContext context) {
