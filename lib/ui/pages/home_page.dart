@@ -4,12 +4,16 @@ import 'package:rbac_flutter/shared/theme.dart';
 import 'package:rbac_flutter/ui/widgets/house_card.dart';
 import 'package:rbac_flutter/ui/widgets/house_tile.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:rbac_flutter/cubit/kost_cubit.dart'; // import cubit kost
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Trigger fetch kosts saat halaman dibuka
+    context.read<KostCubit>().fetchKosts();
+
     Widget header() {
       return BlocBuilder<AuthCubit, AuthState>(
         builder: (context, state) {
@@ -41,7 +45,6 @@ class HomePage extends StatelessWidget {
                               : state.user.role == "pengelola_kost"
                               ? "Owner Kost"
                               : "Hello World",
-
                           style: greyTextStyle.copyWith(
                             fontSize: 16,
                             fontWeight: light,
@@ -70,50 +73,24 @@ class HomePage extends StatelessWidget {
       );
     }
 
-    Widget popularHouse() {
+    Widget popularHouse(List kosts) {
+      // Tampilkan hanya 5 kost teratas
+      final popular = kosts.take(5).toList();
       return Container(
         margin: EdgeInsets.only(top: 30),
         child: SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
-            children: [
-              HouseCard(
-                name: "Kost A",
-                address: "Telang Asri",
-                imageUrl: "assets/image_destination1.png",
-                rating: 4.8,
-              ),
-              HouseCard(
-                name: "Kost B",
-                address: "Graha Kamal",
-                imageUrl: "assets/image_destination1.png",
-                rating: 4.7,
-              ),
-              HouseCard(
-                name: "Kost C",
-                address: "Trunojoyo Residence",
-                imageUrl: "assets/image_destination1.png",
-                rating: 4.8,
-              ),
-              HouseCard(
-                name: "Kost D",
-                address: "Graha Trunojoyo",
-                imageUrl: "assets/image_destination1.png",
-                rating: 5.0,
-              ),
-              HouseCard(
-                name: "Kost E",
-                address: "Perumahan Telang Permai",
-                imageUrl: "assets/image_destination1.png",
-                rating: 4.8,
-              ),
-            ],
+            children:
+                popular.map<Widget>((kost) => HouseCard(kost: kost)).toList(),
           ),
         ),
       );
     }
 
-    Widget newHouse() {
+    Widget newHouse(List kosts) {
+      // Tampilkan kost sisanya
+      final newKost = kosts.length > 5 ? kosts.sublist(5) : [];
       return Container(
         margin: EdgeInsets.only(
           top: 30,
@@ -129,35 +106,26 @@ class HomePage extends StatelessWidget {
                 fontWeight: semiBold,
               ),
             ),
-            HouseTile(
-              name: "Kost F",
-              address: "Graha Kamal",
-              imageUrl: "assets/image_destination1.png",
-              rating: 4.5,
-            ),
-            HouseTile(
-              name: "Kost G",
-              address: "Perumahan Telang Indah",
-              imageUrl: "assets/image_destination1.png",
-              rating: 4.7,
-            ),
-            HouseTile(
-              name: "Kost H",
-              address: "Trunojoyo Residence",
-              imageUrl: "assets/image_destination1.png",
-              rating: 4.8,
-            ),
-            HouseTile(
-              name: "Kost I",
-              address: "Graha Trunojoyo",
-              imageUrl: "assets/image_destination1.png",
-              rating: 4.5,
-            ),
+            ...newKost.map<Widget>((kost) => HouseTile(kost: kost)),
           ],
         ),
       );
     }
 
-    return ListView(children: [header(), popularHouse(), newHouse()]);
+    return BlocBuilder<KostCubit, KostState>(
+      builder: (context, state) {
+        if (state is KostLoading) {
+          return Center(child: CircularProgressIndicator());
+        } else if (state is KostLoaded) {
+          final kosts = state.kosts;
+          return ListView(
+            children: [header(), popularHouse(kosts), newHouse(kosts)],
+          );
+        } else if (state is KostError) {
+          return Center(child: Text('Error: ${state.message}'));
+        }
+        return Center(child: Text('No data'));
+      },
+    );
   }
 }

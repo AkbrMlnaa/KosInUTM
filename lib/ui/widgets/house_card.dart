@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:rbac_flutter/shared/theme.dart';
 import 'package:rbac_flutter/ui/pages/detail_page.dart';
+import 'package:rbac_flutter/models/kost_model.dart';
 
 class HouseCard extends StatelessWidget {
-  final String name;
-  final String address;
-  final String imageUrl;
-  final double rating;
+  final Kost kost;
 
-  const HouseCard({
-    super.key,
-    required this.name,
-    required this.address,
-    required this.imageUrl,
-    this.rating = 0.0,
-  });
+  const HouseCard({super.key, required this.kost});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +14,7 @@ class HouseCard extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DetailPage()),
+          MaterialPageRoute(builder: (context) => DetailPage(kost: kost)),
         );
       },
       child: Container(
@@ -43,7 +35,19 @@ class HouseCard extends StatelessWidget {
               margin: EdgeInsets.only(bottom: 20),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(18),
-                image: DecorationImage(image: AssetImage(imageUrl)),
+                image: DecorationImage(
+                  image:
+                      kost.imageUrls.isNotEmpty &&
+                              kost.imageUrls[0].startsWith('http')
+                          ? NetworkImage(kost.imageUrls[0])
+                          : AssetImage(
+                                kost.imageUrls.isNotEmpty
+                                    ? kost.imageUrls[0]
+                                    : "assets/image_destination1.png",
+                              )
+                              as ImageProvider,
+                  fit: BoxFit.cover,
+                ),
               ),
               child: Align(
                 alignment: Alignment.topRight,
@@ -71,7 +75,7 @@ class HouseCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        rating.toString(),
+                        kost.rating.toString(),
                         style: blackTextStyle.copyWith(fontWeight: medium),
                       ),
                     ],
@@ -85,7 +89,7 @@ class HouseCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    name,
+                    kost.nama,
                     style: blackTextStyle.copyWith(
                       fontSize: 18,
                       fontWeight: medium,
@@ -93,7 +97,7 @@ class HouseCard extends StatelessWidget {
                   ),
                   SizedBox(height: 5),
                   Text(
-                    address,
+                    "Rp. ${kost.harga}",
                     style: greyTextStyle.copyWith(fontWeight: light),
                     overflow: TextOverflow.ellipsis,
                   ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rbac_flutter/cubit/auth_cubit.dart';
 import 'package:rbac_flutter/cubit/image_upload_cubit.dart';
+import 'package:rbac_flutter/cubit/kost_cubit.dart';
 import 'package:rbac_flutter/cubit/owner_kost_cubit.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
 import 'package:rbac_flutter/firebase_options.dart';
@@ -35,6 +36,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => AuthCubit()),
         BlocProvider(create: (context) => OwnerKostCubit()),
         BlocProvider(create: (context) => ImageUploadCubit()),
+        BlocProvider(create: (context) => KostCubit()),
       ],
       child: MaterialApp(
         theme: ThemeData(fontFamily: GoogleFonts.poppins().fontFamily),

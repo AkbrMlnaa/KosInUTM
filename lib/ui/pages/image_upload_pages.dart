@@ -56,6 +56,7 @@ class _ImageUploadPageState extends State<ImageUploadPage> {
                       content: Text(state.message),
                     ),
                   );
+
                   _descriptionController.clear();
                   Navigator.pop(context);
                 } else if (state is ImageUploadFailed) {
@@ -306,6 +307,7 @@ class _ImageUploadPageState extends State<ImageUploadPage> {
   }
 }
 
+// Widget Image Card
 class ImageCard extends StatefulWidget {
   final UploadedImageModel image;
 
@@ -339,7 +341,6 @@ class _ImageCardState extends State<ImageCard> {
                   top: Radius.circular(10),
                 ),
                 child: CachedNetworkImage(
-                  // UBAH MENJADI CachedNetworkImage
                   imageUrl: widget.image.imageUrl,
                   fit: _isContain ? BoxFit.contain : BoxFit.cover,
                   width: double.infinity,
@@ -379,7 +380,6 @@ class _ImageCardState extends State<ImageCard> {
                     fontSize: 14,
                     fontWeight: semiBold,
                   ),
-                  maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(height: 4),
