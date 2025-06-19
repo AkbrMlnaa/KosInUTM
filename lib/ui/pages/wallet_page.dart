@@ -5,6 +5,19 @@ class WalletPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(child: Text("Tambah Kos Page"));
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          GestureDetector(
+            onTap: () {
+              Navigator.pushNamed(context, "/image-upload");
+            },
+            child: Text("To be implemented device feature integration"),
+          ),
+        ],
+      ),
+    );
   }
 }

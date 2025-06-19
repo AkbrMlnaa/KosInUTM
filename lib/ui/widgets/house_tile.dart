@@ -1,20 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:rbac_flutter/shared/theme.dart';
 import 'package:rbac_flutter/ui/pages/detail_page.dart';
+import 'package:rbac_flutter/models/kost_model.dart';
 
 class HouseTile extends StatelessWidget {
-  final String name;
-  final String address;
-  final String imageUrl;
-  final double rating;
+  final Kost kost;
 
-  const HouseTile({
-    super.key,
-    required this.name,
-    required this.address,
-    required this.imageUrl,
-    this.rating = 0.0,
-  });
+  const HouseTile({super.key, required this.kost});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +14,7 @@ class HouseTile extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (context) => DetailPage()),
+          MaterialPageRoute(builder: (context) => DetailPage(kost: kost)),
         );
       },
       child: Container(
@@ -42,7 +34,16 @@ class HouseTile extends StatelessWidget {
                 borderRadius: BorderRadius.circular(18),
                 image: DecorationImage(
                   fit: BoxFit.cover,
-                  image: AssetImage(imageUrl),
+                  image:
+                      kost.imageUrls.isNotEmpty &&
+                              kost.imageUrls[0].startsWith('http')
+                          ? NetworkImage(kost.imageUrls[0])
+                          : AssetImage(
+                                kost.imageUrls.isNotEmpty
+                                    ? kost.imageUrls[0]
+                                    : "assets/image_destination1.png",
+                              )
+                              as ImageProvider,
                 ),
               ),
             ),
@@ -51,7 +52,7 @@ class HouseTile extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    name,
+                    kost.nama,
                     style: blackTextStyle.copyWith(
                       fontWeight: medium,
                       fontSize: 18,
@@ -59,7 +60,7 @@ class HouseTile extends StatelessWidget {
                   ),
                   SizedBox(height: 5),
                   Text(
-                    address,
+                    "Rp. ${kost.harga}",
                     style: greyTextStyle.copyWith(fontWeight: light),
                   ),
                 ],
@@ -79,7 +80,7 @@ class HouseTile extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  rating.toString(),
+                  kost.rating.toString(),
                   style: blackTextStyle.copyWith(fontWeight: medium),
                 ),
               ],

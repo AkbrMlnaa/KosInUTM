@@ -2,20 +2,38 @@ import 'package:flutter/material.dart';
 import 'package:rbac_flutter/shared/theme.dart';
 import 'package:rbac_flutter/ui/widgets/custom_button.dart';
 import 'package:rbac_flutter/ui/widgets/photo_item.dart';
+import 'package:rbac_flutter/models/kost_model.dart';
 
-class DetailPage extends StatelessWidget {
-  const DetailPage({super.key});
+class DetailPage extends StatefulWidget {
+  final Kost kost;
+  const DetailPage({super.key, required this.kost});
+
+  @override
+  State<DetailPage> createState() => _DetailPageState();
+}
+
+class _DetailPageState extends State<DetailPage> {
+  int selectedImageIndex = 0;
 
   @override
   Widget build(BuildContext context) {
+    final kost = widget.kost;
+
     Widget backgroundImage() {
+      String? imageUrl =
+          kost.imageUrls.isNotEmpty ? kost.imageUrls[selectedImageIndex] : null;
       return Container(
         width: double.infinity,
         height: 450,
         decoration: BoxDecoration(
           image: DecorationImage(
             fit: BoxFit.cover,
-            image: AssetImage("assets/image_destination1.png"),
+            image:
+                imageUrl != null
+                    ? (imageUrl.startsWith('http')
+                        ? NetworkImage(imageUrl)
+                        : AssetImage(imageUrl) as ImageProvider)
+                    : AssetImage("assets/image_destination1.png"),
           ),
         ),
       );
@@ -45,7 +63,7 @@ class DetailPage extends StatelessWidget {
         margin: EdgeInsets.symmetric(horizontal: defaultMargin),
         child: Column(
           children: [
-            // NOTE: EMBLE
+            // NOTE: EMBLEM
             Container(
               margin: EdgeInsets.only(top: 30),
               width: 108,
@@ -67,7 +85,7 @@ class DetailPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Kost A",
+                          kost.nama,
                           style: whiteTextStyle.copyWith(
                             fontSize: 24,
                             fontWeight: semiBold,
@@ -75,7 +93,7 @@ class DetailPage extends StatelessWidget {
                           overflow: TextOverflow.ellipsis,
                         ),
                         Text(
-                          "Perumahan Telang Indah",
+                          kost.address, // gunakan field address yang baru
                           style: whiteTextStyle.copyWith(
                             fontSize: 16,
                             fontWeight: light,
@@ -99,7 +117,7 @@ class DetailPage extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        "4.6",
+                        kost.rating.toString(),
                         style: whiteTextStyle.copyWith(fontWeight: medium),
                       ),
                     ],
@@ -108,7 +126,7 @@ class DetailPage extends StatelessWidget {
               ),
             ),
 
-            // NOTE : DESCRIPTION
+            // NOTE: DESCRIPTION & PHOTOS
             Container(
               width: double.infinity,
               margin: EdgeInsets.only(top: 30),
@@ -130,7 +148,7 @@ class DetailPage extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    "Kost A menawarkan hunian kost nyaman dan strategis di Dekat Kampus, UTM, ideal bagi Anda yang mencari kemudahan dan kenyamanan. Setiap kamar dilengkapi tempat tidur, lemari, dan kamar mandi dalam, sementara fasilitas bersama meliputi dapur, parkir, Wi-Fi, dan keamanan terjamin, menciptakan lingkungan tinggal yang praktis dan menyenangkan.",
+                    kost.deskripsi,
                     style: blackTextStyle.copyWith(height: 2),
                     textAlign: TextAlign.justify,
                   ),
@@ -146,11 +164,20 @@ class DetailPage extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Row(
-                    children: [
-                      PhotoItem(imageUrl: "assets/image_photo1.png"),
-                      PhotoItem(imageUrl: "assets/image_photo2.png"),
-                      PhotoItem(imageUrl: "assets/image_photo3.png"),
-                    ],
+                    children: List.generate(
+                      kost.imageUrls.length > 3 ? 3 : kost.imageUrls.length,
+                      (index) => GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            selectedImageIndex = index;
+                          });
+                        },
+                        child: PhotoItem(
+                          imageUrl: kost.imageUrls[index],
+                          isSelected: selectedImageIndex == index,
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -168,7 +195,7 @@ class DetailPage extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          "Rp. 550.000",
+                          "Rp. ${kost.harga}",
                           style: blackTextStyle.copyWith(
                             fontSize: 18,
                             fontWeight: medium,
@@ -201,7 +228,6 @@ class DetailPage extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: kBackgroundColor,
-
       body: SingleChildScrollView(
         child: Stack(children: [backgroundImage(), customShadow(), content()]),
       ),
