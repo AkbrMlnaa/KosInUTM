@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:rbac_flutter/cubit/page_cubit.dart';
+import 'package:rbac_flutter/ui/pages/add_kos.dart';
 import 'package:rbac_flutter/ui/pages/home_page.dart';
 import 'package:rbac_flutter/ui/pages/setting_page.dart';
-import 'package:rbac_flutter/ui/pages/management_page.dart';
+// import 'package:rbac_flutter/ui/pages/management_page.dart';
 import 'package:rbac_flutter/ui/pages/wallet_page.dart';
 import 'package:rbac_flutter/ui/widgets/custom_button_navigation.dart';
 import '../../shared/theme.dart';
@@ -17,16 +18,12 @@ class MainPage extends StatelessWidget {
       switch (currentIndex) {
         case 0:
           return HomePage();
-          break;
         case 1:
-          return ManagementPage();
-          break;
+          return AddKos();
         case 2:
           return WalletPage();
-          break;
         case 3:
           return SettingPage();
-          break;
         default:
           return HomePage();
       }

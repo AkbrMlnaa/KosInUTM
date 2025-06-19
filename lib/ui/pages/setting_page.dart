@@ -8,47 +8,37 @@ import 'package:rbac_flutter/ui/pages/kost_owner_register_page.dart';
 class SettingPage extends StatelessWidget {
   const SettingPage({super.key});
 
-  Widget dynemicMenu() {
-    return BlocBuilder<AuthCubit, AuthState>(
-      builder: (context, state) {
-        if (state is AuthSuccess) {
-          final userRole = state.user.role;
+  Widget dynemicMenu(BuildContext context, String userRole) {
+    IconData menuIcon;
+    String menuTitle;
+    VoidCallback menuOntap;
 
-          IconData menuIcon;
-          String menuTitle;
-          VoidCallback menuOntap;
+    if (userRole == "admin") {
+      menuIcon = Icons.admin_panel_settings;
+      menuTitle = "Admin Dashboard";
+      menuOntap = () {};
+    } else if (userRole == "pengelola_kost") {
+      menuIcon = Icons.home_work;
+      menuTitle = "Kelola Kost";
+      menuOntap = () { Navigator.pushNamed(context, '/add-kos');};
+    } else {
+      menuIcon = Icons.add_home_work;
+      menuTitle = "Daftarkan Kost Anda";
+      menuOntap = () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => KostOwnerRegisterPage(),
+          ),
+        );
+      };
+    }
 
-          if (userRole == "admin") {
-            menuIcon = Icons.admin_panel_settings;
-            menuTitle = "Admin Dashboard";
-            menuOntap = () {};
-          } else if (userRole == "pengelola_kost") {
-            menuIcon = Icons.home_work;
-            menuTitle = "Kelola Kost";
-            menuOntap = () {};
-          } else {
-            menuIcon = Icons.add_home_work;
-            menuTitle = "Daftarkan Kost Anda";
-            menuOntap = () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => KostOwnerRegisterPage(),
-                ),
-              );
-            };
-          }
-
-          return MenuProfile(
-            trailingIcon: Icons.chevron_right,
-            leadingIcon: menuIcon,
-            title: menuTitle,
-            onTap: menuOntap,
-          );
-        } else {
-          return SizedBox.shrink();
-        }
-      },
+    return MenuProfile(
+      trailingIcon: Icons.chevron_right,
+      leadingIcon: menuIcon,
+      title: menuTitle,
+      onTap: menuOntap,
     );
   }
 
@@ -76,10 +66,12 @@ class SettingPage extends StatelessWidget {
 
         String userName = "Nama User";
         String userRole = "-";
+        String? profileImageUrl;
 
         if (state is AuthSuccess) {
           userName = state.user.name;
           userRole = state.user.role;
+          profileImageUrl = state.user.photoUrl; 
         }
 
         return Scaffold(
@@ -101,11 +93,12 @@ class SettingPage extends StatelessWidget {
                   CircleAvatar(
                     radius: 60,
                     backgroundColor: kGreyColor.withOpacity(.2),
-                    child: const Icon(
-                      Icons.person,
-                      size: 60,
-                      color: Colors.white,
-                    ),
+                    backgroundImage: profileImageUrl != null
+                        ? NetworkImage(profileImageUrl)
+                        : null,
+                    child: profileImageUrl == null
+                        ? const Icon(Icons.person, size: 60, color: Colors.white)
+                        : null,
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -116,8 +109,6 @@ class SettingPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 24),
-
-                  /// Contoh penggunaan MenuProfile
                   MenuProfile(
                     leadingIcon: Icons.edit,
                     trailingIcon: Icons.chevron_right,
@@ -136,7 +127,7 @@ class SettingPage extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 12),
-                  dynemicMenu(),
+                  dynemicMenu(context, userRole),
                   const SizedBox(height: 12),
                   MenuProfile(
                     leadingIcon: Icons.logout,
@@ -192,18 +183,17 @@ class MenuProfile extends StatelessWidget {
           color: titleColor ?? Colors.black,
         ),
       ),
-      trailing:
-          trailingIcon != null
-              ? Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                  color: Colors.grey[200],
-                  borderRadius: BorderRadius.circular(100),
-                ),
-                child: Icon(trailingIcon, color: kPrimaryColor, size: 20),
-              )
-              : null,
+      trailing: trailingIcon != null
+          ? Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: Colors.grey[200],
+                borderRadius: BorderRadius.circular(100),
+              ),
+              child: Icon(trailingIcon, color: kPrimaryColor, size: 20),
+            )
+          : null,
     );
   }
 }
